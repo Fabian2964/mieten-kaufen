@@ -72,6 +72,16 @@ button{font:inherit;color:var(--blau);background:var(--karte);border:0;border-ra
 .gross.kaufen{color:var(--kaufen)}
 .gross.mieten{color:var(--mieten)}
 .haupt .urteil{margin-top:10px;font-weight:600}
+.vergleich{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+.vergleich button{display:grid;grid-template-columns:44px minmax(0,1fr) 164px;align-items:center;gap:8px;width:calc(100% + 16px);margin:0 -8px;padding:4px 8px;border-radius:10px;color:var(--text);text-align:left}
+.vergleich button[aria-pressed=true]{background:var(--bg);box-shadow:inset 0 0 0 2px var(--blau)}
+.vergleich .wert{text-align:right;font-variant-numeric:tabular-nums}
+.vergleich .wert strong{white-space:nowrap}
+@media (max-width:359px){.vergleich button{font-size:15px;grid-template-columns:40px minmax(0,1fr) 148px}}
+.balken{position:relative;height:16px;background:linear-gradient(var(--grau),var(--grau)) center/1px 100% no-repeat}
+.balken i{position:absolute;top:2px;bottom:2px}
+.balken .kaufen{left:50%;background:var(--kaufen);border-radius:0 4px 4px 0}
+.balken .mieten{right:50%;background:var(--mieten);border-radius:4px 0 0 4px}
 .zahlen{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .zahlen div{display:flex;flex-direction:column}
 .zahlen span,.zahlen small{font-size:13px;color:var(--grau)}

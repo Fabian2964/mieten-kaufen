@@ -5,6 +5,7 @@ Postleitzahl eingeben und sehen, ob sich Kaufen am eigenen Ort lohnt und wie lan
 ## Was die Seite zeigt
 
 - Vermögen von Mieter und Käufer nach jedem Jahr, vorausgefüllt mit örtlichen Preisen, Mieten und dem aktuellen Bauzins
+- dasselbe Ergebnis bei 4, 6, 8 und 10 % Rendite der Geldanlage
 - wie sich Kaufpreis, Miete, Zins, Preisanstieg oder Rendite ändern müssten, damit das Ergebnis kippt
 - Rückblick: Was wäre aus einem Kauf im Jahr 2015 geworden, mit echten Preisen und Zinsen
 - Orte im Umkreis von 30 km, in denen Kaufen gemessen an der Miete günstiger ist

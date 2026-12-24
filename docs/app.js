@@ -1,6 +1,6 @@
 import { standText, ueberfaellig, zuAlt } from "./aktuell.js";
 import { zeichne } from "./bild.js";
-import { jahresmittel, ohneLuecken, proJahr, rueckblick, schwelle, steigerung, steuersatz, umkreis, verlauf, vorn, zahl } from "./rechnen.js";
+import { jahresmittel, ohneLuecken, proJahr, rueckblick, schwelle, steigerung, steuersatz, umkreis, verlauf, vorn, vorteil, zahl } from "./rechnen.js";
 
 const $ = id => document.getElementById(id);
 const nf = (n, stellen = 0) => n.toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
@@ -17,6 +17,7 @@ const neu = (name, eigenschaften = {}, ...kinder) => {
 const wahl = name => document.querySelector(`input[name=${name}]:checked`)?.value;
 const REGLER = ["jahre", "rendite", "zins", "tilgung", "wert", "mietplus"];
 const FELDER = ["flaeche", "preis", "miete", "eigenkapital", "instand"];
+const RENDITEN = [4, 6, 8, 10]; // Vergleich unter dem Ergebnis
 const EIGENANTEIL = 0.2; // Anteil am Kaufpreis zusätzlich zu den Nebenkosten
 
 let daten, ort, verlaeufe, abfrage = 0;
@@ -113,6 +114,37 @@ function zeigeErgebnis(a, v) {
     neu("th", { scope: "row", textContent: r.jahr }), ...[r.kaufen, r.mieten, r.schuld].map(n => neu("td", { textContent: rund(n) })))));
 }
 
+const mitRendite = (a, rendite) => ({ ...a, rendite, steuer: steuersatz(anteilAktien(rendite), w("abgeltungsteuer"), w("teilfreistellungAktien")) });
+
+// Dasselbe Ergebnis bei vier Renditen. Die Knöpfe entstehen einmal, damit der Fokus beim Antippen bleibt.
+function baueRenditen() {
+  $("renditeliste").replaceChildren(...RENDITEN.map(rendite => {
+    const knopf = neu("button", { type: "button", value: rendite }, neu("b", { textContent: `${rendite} %` }),
+      neu("span", { className: "balken", ariaHidden: "true" }, neu("i")), neu("span", { className: "wert" }));
+    knopf.addEventListener("click", () => {
+      $("rendite").value = rendite;
+      $("rendite").dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    return neu("li", {}, knopf);
+  }));
+}
+
+function zeigeRenditen(a) {
+  const werte = RENDITEN.map(r => vorteil(mitRendite(a, r), a.jahre)), groesster = Math.max(...werte.map(Math.abs));
+  for (const [n, knopf] of [...$("renditeliste").querySelectorAll("button")].entries()) {
+    const x = werte[n], gleich = Math.abs(x) < 1000;
+    knopf.setAttribute("aria-pressed", String(a.rendite === RENDITEN[n]));
+    knopf.querySelector(".wert").replaceChildren(gleich ? "Gleichstand" : x > 0 ? "Kaufen " : "Mieten ", ...(gleich ? [] : [neu("strong", { textContent: `+${rund(Math.abs(x))}` })]));
+    const balken = knopf.querySelector("i");
+    balken.className = x > 0 ? "kaufen" : "mieten";
+    balken.style.width = `${(Math.abs(x) / groesster) * 50}%`;
+  }
+  const grenze = schwelle(a, mitRendite, a.jahre, 0, 12), unten = vorteil(mitRendite(a, 0), a.jahre) > 0;
+  $("renditetext").textContent = grenze === null ? `Bei jeder Rendite bis 12 % liegt ${unten ? "Kaufen" : "Mieten"} vorn.`
+    : `Bis etwa ${prozent(grenze)} im Jahr liegt ${unten ? "Kaufen" : "Mieten"} vorn, darüber ${unten ? "Mieten" : "Kaufen"}.`;
+  $("renditeinfo").textContent = `Mehr Vermögen nach ${jahrenText(a.jahre)}, je nachdem, was die Geldanlage des Mieters im Jahr bringt. Tippen Sie auf eine Zeile, um damit zu rechnen.`;
+}
+
 // Was sich ändern müsste, damit das Ergebnis kippt. Jede Zeile ändert nur eine Annahme.
 function zeigeKipp(a, v) {
   const kaufen = v.reihe[a.jahre].vorteil >= 0;
@@ -127,7 +159,7 @@ function zeigeKipp(a, v) {
     ...zeile("Kaltmiete", "miete", a.miete * 0.3, a.miete * 3, x => `${richtung(x, a.miete)} ${euro(Math.round(x / 10) * 10)}`),
     ...zeile("Bauzins", "zins", 0.1, 12, x => `${richtung(x, a.zins)} ${prozent(x)}`),
     ...zeile("Preisanstieg im Jahr", "wert", -5, 10, x => `${richtung(x, a.wert)} ${prozent(x)}`),
-    ...zeile("Rendite der Geldanlage", (b, x) => ({ ...b, rendite: x, steuer: steuersatz(anteilAktien(x), w("abgeltungsteuer"), w("teilfreistellungAktien")) }), 0, 12, x => `${richtung(x, a.rendite)} ${prozent(x)}`),
+    ...zeile("Rendite der Geldanlage", mitRendite, 0, 12, x => `${richtung(x, a.rendite)} ${prozent(x)}`),
   ];
   $("kippliste").replaceChildren(...zeilen);
   $("kippinfo").textContent = zeilen.length ? `Schon eine dieser Änderungen reicht aus, wenn Sie ${jahreText(a.jahre)} bleiben.` : "Das Ergebnis ist eindeutig. Keine einzelne Annahme dreht es um.";
@@ -202,7 +234,7 @@ function zeige() {
   const fehler = FELDER.filter(id => !Number.isFinite(a[id]) || (["flaeche", "preis", "miete"].includes(id) && !(a[id] > 0)));
   for (const id of fehler) $(id).setAttribute("aria-invalid", "true");
   const gueltig = !fehler.length;
-  for (const id of ["verlauf", "kipp", "damals", "nahe"]) $(id).hidden = !gueltig;
+  for (const id of ["renditen", "verlauf", "kipp", "damals", "nahe"]) $(id).hidden = !gueltig;
   $("zurueck").hidden = !selbst.size;
   if (!gueltig) {
     const namen = { flaeche: "die Wohnfläche", preis: "den Kaufpreis", miete: "die Kaltmiete", eigenkapital: "das Eigenkapital", instand: "die Instandhaltung" };
@@ -217,6 +249,7 @@ function zeige() {
   }
   const v = verlauf(a);
   zeigeErgebnis(a, v);
+  zeigeRenditen(a);
   zeigeKipp(a, v);
   zeigeDamals(a);
   zeigeNaehe(a);
@@ -322,6 +355,7 @@ try {
   const [orte, zinsen, haeuser, werte, quellen, bevoelkerung] = await Promise.all(["orte.json", "zinsen.json", "haeuserpreise.json", "werte.json", "quellen.json", "bevoelkerung.json"].map(lade));
   daten = { orte, zinsen, haeuser, werte, quellen, bevoelkerung, plz: new Map(orte.orte.map(o => [o.p, o])), namen: baueNamen(orte) };
   zeigeQuellen();
+  baueRenditen();
   setzeStandard();
   // Verlinkbar aus Artikeln: ?plz=60322
   const plz = new URLSearchParams(location.search).get("plz");
