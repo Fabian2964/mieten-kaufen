@@ -323,7 +323,8 @@ try {
 
 // Am Handy steht das Ergebnis unter den Eingaben. Bis es zu sehen ist, zeigt es eine Leiste am unteren Rand.
 if (parent === window) {
-  new IntersectionObserver(([e]) => { $("leiste").hidden = e.isIntersecting || e.boundingClientRect.top < 0; }).observe($("haupt"));
+  // Der große obere Rand zählt auch ein schon überscrolltes Ergebnis als gesehen, selbst nach einem Sprung.
+  new IntersectionObserver(eintraege => { $("leiste").hidden = eintraege.at(-1).isIntersecting; }, { rootMargin: "100000px 0px 0px 0px" }).observe($("haupt"));
 }
 
 // In einem iframe meldet die Seite nur ihre Höhe.

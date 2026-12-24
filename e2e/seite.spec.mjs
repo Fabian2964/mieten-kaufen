@@ -119,3 +119,11 @@ test("Ergebnis stimmt mit einer getrennten Rechnung überein", async ({ page }) 
   await expect(page.locator("#kaufmonat")).toHaveText("2.185 €");
   await expect(page.locator("#betrag")).toHaveText("bringt 24.000 € mehr Vermögen.");
 });
+
+test("Ergebnisleiste am Handy verschwindet auch nach einem Sprung ans Seitenende", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Die Leiste gibt es nur auf schmalen Bildschirmen");
+  await page.goto("/");
+  await expect(page.locator("#leiste")).toBeVisible();
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await expect(page.locator("#leiste")).toBeHidden();
+});
