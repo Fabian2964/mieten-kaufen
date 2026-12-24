@@ -1,0 +1,198 @@
+[
+ {
+  "id": "redx",
+  "name": "RWI-GEO-REDX V17: Kaufpreise und Mieten aus Inseraten je Postleitzahl, Gemeinde und Kreis",
+  "url": "https://doi.org/10.7807/immo:redx:puf:v17",
+  "rolle": "Hauptdaten",
+  "lizenz": {
+   "name": "Public Use File, Quellenangabe und Meldung an das FDZ Ruhr; Nutzung hinter der Paywall klären",
+   "url": "https://www.rwi-essen.de/en/research-advice/further/research-data-center-ruhr-fdz/data-access",
+   "status": "prüfen"
+  },
+  "stand": "2025-11",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "halbjährlich bis jährlich",
+  "hoechstalterMonate": 24,
+  "zenodo": 22654875
+ },
+ {
+  "id": "bundesbank",
+  "name": "Deutsche Bundesbank: Effektivzins neuer Wohnungsbaukredite, Zinsbindung über 5 bis 10 Jahre",
+  "url": "https://www.bundesbank.de/de/statistiken/geld-und-kapitalmaerkte/zinssaetze-und-renditen/wohnungsbaukredite-an-private-haushalte-hypothekarkredite-auf-wohngrundstuecke-615036",
+  "rolle": "Hauptdaten",
+  "lizenz": {
+   "name": "Weiterverwendung kostenlos mit Quellenangabe",
+   "url": "https://www.bundesbank.de/de/startseite/benutzerhinweise/nutzungsbedingungen-regelung-fuer-die-weiterverwendung-von-eszb-statistiken-613500",
+   "status": "frei"
+  },
+  "stand": "2026-10",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "monatlich",
+  "hoechstalterMonate": 6
+ },
+ {
+  "id": "haeuserpreise",
+  "name": "Statistisches Bundesamt: Häuserpreisindex",
+  "url": "https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Baupreise-Immobilienpreisindex/Tabellen/Haeuserpreise-Bauland.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Vervielfältigung und Verbreitung mit Quellenangabe gestattet",
+   "url": "https://www.destatis.de/DE/Service/Impressum/copyright-allgemein.html",
+   "status": "frei"
+  },
+  "stand": "2026-09",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "vierteljährlich",
+  "hoechstalterMonate": 9
+ },
+ {
+  "id": "zuordnung",
+  "name": "Postleitzahlgebiete aus OpenStreetMap, Einwohner aus dem Zensus 2022 und dem Gemeindeverzeichnis, zusammengeführt im Adress-Check",
+  "url": "https://github.com/Fabian2964/adress-check",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "ODbL (© OpenStreetMap-Mitwirkende) und Datenlizenz Deutschland – Namensnennung 2.0",
+   "url": "https://www.openstreetmap.org/copyright",
+   "status": "frei"
+  },
+  "stand": "2025-12",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "jährlich",
+  "hoechstalterMonate": 36
+ },
+ {
+  "id": "grunderwerbsteuer",
+  "name": "Grunderwerbsteuer je Bundesland (Finanz-Tools)",
+  "url": "https://www.finanz-tools.de/grunderwerbsteuer/bundeslaender-tabelle",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Einzelne Werte mit Quellenangabe zitiert",
+   "url": "https://www.finanz-tools.de/grunderwerbsteuer/bundeslaender-tabelle",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "makler",
+  "name": "Übliche Maklerprovision für Käufer je Bundesland (Baufi24)",
+  "url": "https://www.baufi24.de/immobilien/maklerprovision-in-deutschland-mit-uebersicht-nach-bundeslaendern/",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Einzelne Werte mit Quellenangabe zitiert",
+   "url": "https://www.baufi24.de/immobilien/maklerprovision-in-deutschland-mit-uebersicht-nach-bundeslaendern/",
+   "status": "frei"
+  },
+  "stand": "2026-04",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "unregelmäßig",
+  "hoechstalterMonate": 24
+ },
+ {
+  "id": "notar",
+  "name": "Notar und Grundbuch: 2 Prozent, Annahme im Postbank Wohnatlas (ZDFheute)",
+  "url": "https://www.zdfheute.de/wirtschaft/wohnatlas-wohnen-miete-kaufen-vergleich-100.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Einzelne Werte mit Quellenangabe zitiert",
+   "url": "https://www.zdfheute.de/wirtschaft/wohnatlas-wohnen-miete-kaufen-vergleich-100.html",
+   "status": "frei"
+  },
+  "stand": "2026",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "jährlich",
+  "hoechstalterMonate": 24
+ },
+ {
+  "id": "iibv",
+  "name": "Instandhaltung und Verwaltung nach der Zweiten Berechnungsverordnung, Sätze ab 1. Januar 2026 (Haufe)",
+  "url": "https://www.haufe.de/immobilien/verwaltung/erhoehung-der-kostenmiete-bei-sozialwohnungen_258_392374.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Einzelne Werte mit Quellenangabe zitiert",
+   "url": "https://www.haufe.de/immobilien/verwaltung/erhoehung-der-kostenmiete-bei-sozialwohnungen_258_392374.html",
+   "status": "frei"
+  },
+  "stand": "2026-01",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "alle drei Jahre",
+  "hoechstalterMonate": 37
+ },
+ {
+  "id": "finanztip-rendite",
+  "name": "Finanztip: langfristige Rendite von Aktien-ETF und Tagesgeld",
+  "url": "https://www.finanztip.de/daily/nur-noch-6-etf-rendite-warum-du-vorsichtiger-rechnen-solltest/",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Einzelne Werte mit Quellenangabe zitiert",
+   "url": "https://www.finanztip.de/daily/nur-noch-6-etf-rendite-warum-du-vorsichtiger-rechnen-solltest/",
+   "status": "frei"
+  },
+  "stand": "2025-02",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "unregelmäßig",
+  "hoechstalterMonate": 36
+ },
+ {
+  "id": "finanztip-miete",
+  "name": "Finanztip: Kaltmieten stiegen von 1995 bis 2023 um 1,4 Prozent im Jahr",
+  "url": "https://www.finanztip.de/baufinanzierung/mieten-oder-kaufen/",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Einzelne Werte mit Quellenangabe zitiert",
+   "url": "https://www.finanztip.de/baufinanzierung/mieten-oder-kaufen/",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "unregelmäßig",
+  "hoechstalterMonate": 24
+ },
+ {
+  "id": "ezb",
+  "name": "Europäische Zentralbank: Inflationsziel von 2 Prozent",
+  "url": "https://www.ecb.europa.eu/mopo/strategy/strategy-review/ecb.strategyreview202506_strategy_statement.de.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Einzelne Werte mit Quellenangabe zitiert",
+   "url": "https://www.ecb.europa.eu/mopo/strategy/strategy-review/ecb.strategyreview202506_strategy_statement.de.html",
+   "status": "frei"
+  },
+  "stand": "2025-06",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "bei Strategieprüfung",
+  "hoechstalterMonate": 60
+ },
+ {
+  "id": "steuer",
+  "name": "Teilfreistellung von Fonds, § 20 Investmentsteuergesetz",
+  "url": "https://www.gesetze-im-internet.de/invstg_2018/__20.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Einzelne Werte mit Quellenangabe zitiert",
+   "url": "https://www.gesetze-im-internet.de/invstg_2018/__20.html",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 12
+ },
+ {
+  "id": "abgeltung",
+  "name": "Abgeltungsteuer, § 32d Einkommensteuergesetz, und Solidaritätszuschlaggesetz",
+  "url": "https://www.gesetze-im-internet.de/estg/__32d.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Einzelne Werte mit Quellenangabe zitiert",
+   "url": "https://www.gesetze-im-internet.de/estg/__32d.html",
+   "status": "frei"
+  },
+  "stand": "2026-12",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "bei Gesetzesänderung",
+  "hoechstalterMonate": 12
+ }
+]
