@@ -46,7 +46,7 @@ Bekannte Lücken:
 
 Begründung in `recherche/steigerungen.md`:
 - Kaufpreise und Mieten steigen bundesweit um 2 % im Jahr (Inflationsziel der EZB), je nach Bevölkerungsprognose des Kreises um 0,8 bis 2,5 %. Die Instandhaltung steigt um 2 %.
-- Der Mieter legt konsequent an, voreingestellt zu 4 % vor Steuern. Mit 6 % (Aktien-ETF) kippt das Ergebnis vielerorts zum Mieten.
+- Der Mieter legt konsequent an, voreingestellt zu 8 % vor Steuern (Aktien-ETF, Vorgabe von Fabian vom 24. Dezember 2026). Mit weniger Rendite verschiebt sich das Ergebnis deutlich zum Kaufen.
 - Eigenkapital: Nebenkosten und 20 % des Kaufpreises. Anfängliche Tilgung 2 %.
 
 ## Grenzen

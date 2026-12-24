@@ -107,11 +107,11 @@ test("Steigerung richtet sich nach dem Ort, eigene Werte bleiben", async ({ page
 
 test("Geldanlage und Rendite passen zusammen", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#anlageinfo")).toContainText("4,0 %");
-  await page.getByRole("radio", { name: "Aktien-ETF" }).check();
-  await expect(page.locator("#rendite")).toHaveValue("6");
+  await expect(page.locator("#anlageinfo")).toContainText("8,0 %");
+  await page.getByRole("radio", { name: "Mischung" }).check();
+  await expect(page.locator("#rendite")).toHaveValue("5");
   await page.getByText("Alle Annahmen ändern").click();
-  await page.getByLabel("Rendite der Geldanlage").fill("5");
+  await page.getByLabel("Rendite der Geldanlage").fill("6");
   await expect(page.locator("input[name=anlage]:checked")).toHaveCount(0);
 });
 
@@ -126,7 +126,7 @@ test("ohne Kaufpreise am Ort bittet die Seite um eine Eingabe", async ({ page })
 });
 
 test("Ergebnis stimmt mit einer getrennten Rechnung überein", async ({ page }) => {
-  // 60322 am 24.12.2026 mit geschlossenen Zinsformeln in Python nachgerechnet (Vorteil Kaufen 23.856 €).
+  // 60322 am 24.12.2026 mit geschlossenen Zinsformeln in Python nachgerechnet (8 % Rendite, Vorteil Mieten 210.668 €).
   await page.goto("/?plz=60322");
   for (const [feld, wert] of [["Kaufpreis €", "500.000"], ["Kaltmiete im Monat €", "1.300"], ["Eigenkapital €", "150.000"]]) await page.getByLabel(feld, { exact: true }).fill(wert);
   await page.getByText("Alle Annahmen ändern").click();
@@ -135,7 +135,8 @@ test("Ergebnis stimmt mit einer getrennten Rechnung überein", async ({ page }) 
   await page.getByLabel("Mieten steigen im Jahr um").fill("2");
   await page.getByLabel("Instandhaltung und Verwaltung im Monat").fill("160");
   await expect(page.locator("#kaufmonat")).toHaveText("2.185 €");
-  await expect(page.locator("#betrag")).toHaveText("bringt 24.000 € mehr Vermögen.");
+  await expect(antwort(page)).toHaveText("Mieten");
+  await expect(page.locator("#betrag")).toHaveText("bringt 211.000 € mehr Vermögen.");
 });
 
 test("Ergebnisleiste am Handy verschwindet auch nach einem Sprung ans Seitenende", async ({ page, isMobile }) => {

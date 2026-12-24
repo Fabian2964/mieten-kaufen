@@ -112,8 +112,8 @@
    ]
   },
   "aktien": {
-   "wert": 6,
-   "einheit": "% Rendite im Jahr vor Steuern",
+   "wert": 8,
+   "einheit": "% Rendite im Jahr vor Steuern, gerundeter Durchschnitt des MSCI World seit 1970 (7,7 %), Vorgabe von Fabian",
    "quellen": [
     "finanztip-rendite"
    ]
