@@ -275,7 +275,7 @@ function sucheOrt() {
 function setzeStandard() {
   selbst.clear();
   $("form").reset();
-  $("rendite").value = (w("tagesgeld") + w("aktien")) / 2;
+  $("rendite").value = w("aktien");
   $("zins").value = daten.zinsen.at(-1)[1];
 }
 

@@ -36,7 +36,7 @@ Bei Mieten ist die Wirkung in jedem Zeitraum nahe 1. Bei Kaufpreisen schwankt si
 
 ## Geldanlage
 
-Finanztip rechnet für weltweite Aktien-ETF mit [6 % im Jahr](https://www.finanztip.de/daily/nur-noch-6-etf-rendite-warum-du-vorsichtiger-rechnen-solltest/). Voreingestellt bleibt die Mischung mit 4 %, Tagesgeld und Aktien-ETF sind einen Klick entfernt. Die Rendite hängt nicht vom Ort ab.
+Voreingestellt ist ein weltweiter Aktien-ETF mit 8 % im Jahr, so von Fabian am 24. Dezember 2026 festgelegt. Der MSCI World legte laut [Finanztip](https://www.finanztip.de/daily/nur-noch-6-etf-rendite-warum-du-vorsichtiger-rechnen-solltest/) von 1970 bis 2024 um 7,7 % im Jahr zu. Für die Zukunft rät Finanztip dort zu 6 %, bei einer Spanne von 4 bis 8 %. Tagesgeld (2 %) und Mischung (5 %) sind einen Klick entfernt. Die Rendite hängt nicht vom Ort ab.
 
 ## Grenzen
 
