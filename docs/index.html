@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Postleitzahl eingeben und sehen, ab wann sich Kaufen an Ihrem Ort lohnt. Mit örtlichen Preisen, Mieten und aktuellen Bauzinsen.">
+<title>Mieten oder kaufen?</title>
+<link rel="icon" href="symbol.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>Mieten oder kaufen?</h1>
+  <p>Postleitzahl eingeben und sehen, was sich an Ihrem Ort lohnt. Ihre Eingaben bleiben auf Ihrem Gerät.</p>
+</header>
+<p id="warnung" class="karte warnung" role="status" hidden>Diese Daten sind älter als vorgesehen. Bitte nutzen Sie das Ergebnis nur als Anhaltspunkt.</p>
+<div class="spalten">
+<form id="form" autocomplete="off" novalidate>
+  <h2>Ihr Ort</h2>
+  <div class="gruppe">
+    <label class="ort">Postleitzahl oder Ort <input id="ort" type="text" list="vorschlaege" placeholder="z. B. 60322" aria-describedby="ortinfo" maxlength="80"></label>
+    <datalist id="vorschlaege"></datalist>
+  </div>
+  <p class="hinweis" id="ortinfo" role="status"></p>
+
+  <h2>Ihre Wohnung</h2>
+  <fieldset class="segment"><legend class="unsichtbar">Art</legend>
+    <label><input type="radio" name="art" value="w" checked><span>Wohnung</span></label>
+    <label><input type="radio" name="art" value="h"><span>Haus</span></label>
+  </fieldset>
+  <div class="gruppe">
+    <label>Wohnfläche <span><input id="flaeche" inputmode="decimal" value="80"> m²</span></label>
+    <label>Kaufpreis <span><input id="preis" inputmode="numeric" aria-describedby="preisinfo"> €</span></label>
+    <label>Kaltmiete im Monat <span><input id="miete" inputmode="numeric" aria-describedby="preisinfo"> €</span></label>
+    <label>Eigenkapital <span><input id="eigenkapital" inputmode="numeric" aria-describedby="ekinfo"> €</span></label>
+  </div>
+  <p class="hinweis" id="preisinfo"></p>
+  <p class="hinweis" id="ekinfo"></p>
+
+  <h2>Ihre Pläne</h2>
+  <div class="gruppe">
+    <div class="regler"><label for="jahre">So lange bleibe ich</label><output for="jahre" id="jahre-wert"></output>
+      <input type="range" id="jahre" min="1" max="40" step="1" value="15"></div>
+  </div>
+  <h3 id="anlage-titel">Wer mietet, legt das übrige Geld an als</h3>
+  <fieldset class="segment" aria-labelledby="anlage-titel">
+    <label><input type="radio" name="anlage" value="0"><span>Tagesgeld</span></label>
+    <label><input type="radio" name="anlage" value="0.5" checked><span>Mischung</span></label>
+    <label><input type="radio" name="anlage" value="1"><span>Aktien-ETF</span></label>
+  </fieldset>
+  <p class="hinweis" id="anlageinfo"></p>
+  <p class="hinweis" id="ortplus"></p>
+
+  <details id="annahmen">
+    <summary>Alle Annahmen ändern</summary>
+    <div class="gruppe">
+      <div class="regler"><label for="rendite">Rendite der Geldanlage</label><output for="rendite" id="rendite-wert"></output>
+        <input type="range" id="rendite" min="0" max="9" step="0.1"></div>
+      <div class="regler"><label for="zins">Bauzins</label><output for="zins" id="zins-wert"></output>
+        <input type="range" id="zins" min="0.5" max="8" step="0.01" aria-describedby="zinsinfo">
+        <p class="hinweis" id="zinsinfo"></p></div>
+      <div class="regler"><label for="tilgung">Anfängliche Tilgung</label><output for="tilgung" id="tilgung-wert"></output>
+        <input type="range" id="tilgung" min="1" max="6" step="0.1" value="2"></div>
+      <div class="regler"><label for="wert">Kaufpreise steigen im Jahr um</label><output for="wert" id="wert-wert"></output>
+        <input type="range" id="wert" min="-2" max="6" step="0.1" aria-describedby="wertinfo">
+        <p class="hinweis" id="wertinfo"></p></div>
+      <div class="regler"><label for="mietplus">Mieten steigen im Jahr um</label><output for="mietplus" id="mietplus-wert"></output>
+        <input type="range" id="mietplus" min="0" max="6" step="0.1" aria-describedby="mietinfo">
+        <p class="hinweis" id="mietinfo"></p></div>
+      <label>Instandhaltung und Verwaltung im Monat <span><input id="instand" inputmode="numeric"> €</span></label>
+      <label class="haken">Kauf mit Makler <input type="checkbox" id="makler" checked aria-describedby="nkinfo"></label>
+      <p class="hinweis" id="nkinfo"></p>
+    </div>
+  </details>
+  <button type="button" id="zurueck" hidden>Alle Angaben zurücksetzen</button>
+</form>
+
+<div id="ergebnis">
+  <section class="karte haupt" id="haupt" aria-live="polite" aria-atomic="true" aria-label="Ergebnis">
+    <p id="frage"></p>
+    <p class="gross" id="antwort">–</p>
+    <p id="betrag"></p>
+    <p class="urteil" id="urteil"></p>
+  </section>
+  <section class="karte zahlen" aria-label="Kosten im ersten Monat">
+    <div><span>Kaufen, 1. Monat</span><strong id="kaufmonat">–</strong><small>Kreditrate und Instandhaltung</small></div>
+    <div><span>Mieten, 1. Monat</span><strong id="mietmonat">–</strong><small>Kaltmiete</small></div>
+  </section>
+  <section class="karte" id="verlauf">
+    <h2>Ihr Vermögen im Vergleich</h2>
+    <p class="legende"><span class="punkt kaufen"></span>Kaufen <span class="punkt mieten"></span>Mieten und anlegen</p>
+    <div id="bild"></div>
+    <p class="ablesen" id="ablesen"></p>
+    <details><summary>Als Tabelle</summary><div class="rollen" tabindex="0" role="region" aria-label="Vermögen nach Jahren"><table><thead><tr><th scope="col">Jahr</th><th scope="col">Kaufen</th><th scope="col">Mieten</th><th scope="col">Restschuld</th></tr></thead><tbody id="tabelle"></tbody></table></div></details>
+  </section>
+  <section class="karte" id="kipp">
+    <h2 id="kipptitel"></h2>
+    <ul class="liste" id="kippliste"></ul>
+    <p class="hinweis" id="kippinfo"></p>
+  </section>
+  <section class="karte" id="damals">
+    <h2>Und wer damals gekauft hat?</h2>
+    <p class="jahrwahl"><label for="damalsjahr">Kauf im Jahr</label> <select id="damalsjahr"></select></p>
+    <p id="damalstext" role="status"></p>
+    <ul class="liste" id="damalsliste"></ul>
+    <p class="hinweis" id="damalsinfo"></p>
+  </section>
+  <section class="karte" id="nahe" hidden>
+    <h2>Wo Kaufen in der Nähe günstiger ist</h2>
+    <p class="hinweis" id="naheinfo"></p>
+    <ul class="liste" id="naheliste"></ul>
+  </section>
+</div>
+</div>
+<details class="methodik">
+  <summary>So rechnen wir, Quellen und Grenzen</summary>
+  <p><b>Der Vergleich.</b> Beide geben jeden Monat gleich viel aus. Der Käufer zahlt Kreditrate, Instandhaltung und Verwaltung, der Mieter die Kaltmiete. Wer weniger zahlt, legt den Unterschied an. Der Mieter legt außerdem das Eigenkapital an. Verglichen wird, was am Ende übrig ist: beim Käufer der Wert der Immobilie abzüglich Restschuld, beim Mieter die Geldanlage nach Steuern.</p>
+  <p><b>Preise und Mieten</b> stammen aus Inseraten bei ImmoScout24 und sind um Unterschiede in der Ausstattung bereinigt. Wir nehmen Kaufpreis und Miete immer vom selben Gebiet: von der Postleitzahl, wenn es dort mindestens 100 Inserate gab, sonst von der Gemeinde oder dem Kreis. Verlangte Preise liegen oft über den tatsächlich gezahlten. Für Häuser gibt es keine eigenen Mieten, dort rechnen wir mit der Miete für Wohnungen.</p>
+  <p><b>Annahmen.</b> Bundesweit steigen Preise und Mieten in der Rechnung um 2 Prozent im Jahr, das Inflationsziel der EZB. Die Instandhaltung steigt überall so stark. Tagesgeld bringt 2 Prozent, ein weltweiter Aktien-ETF 6 Prozent, die Mischung liegt in der Mitte. Der Bauzins ist der Durchschnitt neuer Kredite mit fünf bis zehn Jahren Zinsbindung und gilt in der Rechnung bis zum Ende.</p>
+  <p><b>Unterschiede zwischen den Orten.</b> Wächst die Bevölkerung im Kreis laut Prognose des BBSR bis 2045 um 1 Prozent im Jahr, setzen wir Preise und Mieten 1 Prozentpunkt höher an, schrumpft sie, entsprechend niedriger. Daraus werden je nach Ort 0,8 bis 2,5 Prozent im Jahr. Bei den Mieten passt dieser Zusammenhang zu den Daten seit 2008. Bei den Kaufpreisen schwankte er stark, wir nehmen an, dass sie auf lange Sicht den Mieten folgen. Den Anstieg der vergangenen Jahre schreiben wir nicht fort: Wo Kaufpreise bis 2016 besonders stark stiegen, stiegen sie danach meist schwächer.</p>
+  <p><b>Andere Prognosen</b> sind optimistischer. Die Postbank erwartet für Wohnungen bis 2035 im Schnitt 0,4 Prozent im Jahr über der Inflation, das Institut der deutschen Wirtschaft im Auftrag der Volks- und Raiffeisenbanken 1,1 Prozent. Beide Auftraggeber finanzieren Immobilien. Sie können jeden Wert selbst einstellen.</p>
+  <p><b>Rückblick.</b> Wir rechnen mit den Kaufpreisen und Mieten Ihres Gebiets und dem Bauzins des Kaufjahrs. Die Miete steigt danach um 1,4 Prozent im Jahr, so stark wie laufende Verträge im langjährigen Schnitt. Für die Geldanlage gilt Ihre gewählte Rendite, nicht die tatsächliche der Börse.</p>
+  <p><b>Nicht berücksichtigt</b> sind Kirchensteuer, Sparerpauschbetrag, Förderung, Sondertilgung, Sonderumlagen, größere Sanierungen, Kosten eines Verkaufs und ein anderer Zins nach der Zinsbindung. Beträge in der Zukunft sind nicht um die Inflation bereinigt. Das Ergebnis ist eine Schätzung und keine Kaufempfehlung.</p>
+  <ul id="quellen"></ul>
+</details>
+</main>
+<a id="leiste" href="#ergebnis" hidden></a>
+<script type="module" src="app.js"></script>
+</body>
+</html>

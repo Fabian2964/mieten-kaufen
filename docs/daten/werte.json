@@ -1,0 +1,136 @@
+{
+ "stand": "2026-12-24",
+ "pruefenBis": "2027-06-30",
+ "werte": {
+  "grunderwerbsteuer": {
+   "wert": {
+    "01": 6.5,
+    "02": 5.5,
+    "03": 5,
+    "04": 5.5,
+    "05": 6.5,
+    "06": 6,
+    "07": 5,
+    "08": 5,
+    "09": 3.5,
+    "10": 6.5,
+    "11": 6,
+    "12": 6.5,
+    "13": 6,
+    "14": 5.5,
+    "15": 5,
+    "16": 5
+   },
+   "einheit": "% des Kaufpreises je Bundesland",
+   "quellen": [
+    "grunderwerbsteuer"
+   ]
+  },
+  "makler": {
+   "wert": {
+    "01": 3.57,
+    "02": 3.12,
+    "03": 3.57,
+    "04": 2.98,
+    "05": 3.57,
+    "06": 2.98,
+    "07": 3.57,
+    "08": 3.57,
+    "09": 3.57,
+    "10": 3.57,
+    "11": 3.57,
+    "12": 3.57,
+    "13": 2.98,
+    "14": 3.57,
+    "15": 3.57,
+    "16": 3.57
+   },
+   "einheit": "% des Kaufpreises, Käuferanteil je Bundesland",
+   "quellen": [
+    "makler"
+   ]
+  },
+  "notar": {
+   "wert": 2,
+   "einheit": "% des Kaufpreises",
+   "quellen": [
+    "notar"
+   ]
+  },
+  "instandhaltung": {
+   "wert": 18.62,
+   "einheit": "€ je m² und Jahr, Baujahr vor mindestens 32 Jahren",
+   "quellen": [
+    "iibv"
+   ]
+  },
+  "verwaltungWohnung": {
+   "wert": 445.32,
+   "einheit": "€ je Eigentumswohnung und Jahr",
+   "quellen": [
+    "iibv"
+   ]
+  },
+  "steigerung": {
+   "wert": 2,
+   "einheit": "% im Jahr, Kaufpreise, Mieten und Instandhaltung im Bundesschnitt",
+   "quellen": [
+    "ezb"
+   ]
+  },
+  "wirkungBevoelkerung": {
+   "wert": 1,
+   "einheit": "Prozentpunkte mehr Steigerung im Jahr je 1 % Bevölkerungswachstum im Jahr, siehe recherche/steigerungen.md",
+   "quellen": [
+    "bbsr",
+    "redx"
+   ]
+  },
+  "prognosenKaufpreis": {
+   "wert": {
+    "Postbank/HWWI": 0.41,
+    "BVR/IW": 1.1
+   },
+   "einheit": "% im Jahr über der Inflation bis 2035, nur zum Vergleich genannt",
+   "quellen": [
+    "postbank",
+    "bvr"
+   ]
+  },
+  "mieteBestand": {
+   "wert": 1.4,
+   "einheit": "% im Jahr, laufende Mietverträge im Rückblick",
+   "quellen": [
+    "finanztip-miete"
+   ]
+  },
+  "tagesgeld": {
+   "wert": 2,
+   "einheit": "% Rendite im Jahr vor Steuern",
+   "quellen": [
+    "finanztip-rendite"
+   ]
+  },
+  "aktien": {
+   "wert": 6,
+   "einheit": "% Rendite im Jahr vor Steuern",
+   "quellen": [
+    "finanztip-rendite"
+   ]
+  },
+  "abgeltungsteuer": {
+   "wert": 26.375,
+   "einheit": "% auf Kapitalerträge, mit Solidaritätszuschlag, ohne Kirchensteuer",
+   "quellen": [
+    "abgeltung"
+   ]
+  },
+  "teilfreistellungAktien": {
+   "wert": 30,
+   "einheit": "% der Erträge steuerfrei",
+   "quellen": [
+    "steuer"
+   ]
+  }
+ }
+}

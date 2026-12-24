@@ -1,0 +1,118 @@
+:root{color-scheme:light dark;--bg:#f2f2f7;--karte:#fff;--text:#000;--grau:#636366;--linie:#d1d1d6;--blau:#0066cc;--rot:#c5221f;--gruen:#1d7a33;--feld:#e5e5ea;--aktiv:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--karte:#1c1c1e;--text:#fff;--grau:#aeaeb2;--linie:#38383a;--blau:#409cff;--rot:#ff6961;--gruen:#30d158;--feld:#1c1c1e;--aktiv:#636366}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:clamp(24px,7.4vw,34px);overflow-wrap:break-word;line-height:1.15;margin:0 0 8px}
+h2{font-size:13px;font-weight:600;text-transform:uppercase;color:var(--grau);margin:24px 16px 8px}
+header p,.hinweis{color:var(--grau)}
+.hinweis{font-size:13px;margin:8px 16px}
+.karte .hinweis{margin:8px 0 0}
+.spalten{display:grid;gap:8px 32px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.spalten{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#ergebnis{padding-top:50px}}
+.gruppe,.karte,details{background:var(--karte);border-radius:12px}
+.gruppe>label,.zeile{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;min-height:44px;padding:6px 16px}
+.gruppe>*+*{border-top:1px solid var(--linie)}
+.gruppe>label>span{white-space:nowrap;margin-left:auto}
+.gruppe>label>input{margin-left:auto}
+input:not([type=radio]){font:inherit;color:var(--blau);background:none;border:0;text-align:right;min-height:44px;border-radius:6px}
+input[inputmode]{width:6.5em}
+input[type=month]{width:11em;max-width:100%}
+input:focus-visible,summary:focus-visible,a:focus-visible,.segment input:focus-visible+span{outline:3px solid var(--blau);outline-offset:1px}
+.segment{display:flex;background:var(--feld);border-radius:10px;padding:2px;margin-bottom:8px}
+.segment label{flex:1;position:relative}
+.segment input{position:absolute;opacity:0;inset:0;width:100%;margin:0}
+.segment span{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px}
+.segment input:checked+span{background:var(--aktiv);font-weight:600}
+details{margin-top:16px}
+details .gruppe{border-radius:0;border-top:1px solid var(--linie)}
+summary{min-height:44px;padding:11px 16px;cursor:pointer;color:var(--blau)}
+.methodik p{padding:0 16px;font-size:15px}
+a{color:var(--blau)}
+.karte{padding:16px}
+.karte p{margin:0}
+.haupt{text-align:center}
+.gross{font-size:56px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.mehr{color:var(--rot);font-weight:600}
+.weniger{color:var(--gruen);font-weight:600}
+.zeile strong{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.warnung{margin:16px 0;color:var(--rot);font-weight:600}
+details p,details ul{padding-right:16px;font-size:15px}
+details p{padding-left:16px}
+details ul{margin:0;padding-bottom:16px}
+
+/* Mieten oder kaufen */
+:root{--kaufen:#0066cc;--mieten:#c25a00}
+@media (prefers-color-scheme:dark){:root{--kaufen:#409cff;--mieten:#d97706}}
+@media (min-width:760px){.spalten{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}#ergebnis{padding-top:41px}}
+#ergebnis{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-top:16px}
+@media (min-width:760px){#ergebnis{margin-top:0}}
+h3{font-size:15px;font-weight:600;margin:16px 16px 8px}
+.karte h2{font-size:20px;line-height:1.25;text-transform:none;color:var(--text);margin:0 0 8px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.unsichtbar{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.segment span{text-align:center;font-size:16px;padding:0 4px}
+input[type=text]{text-align:left;width:100%;font-size:20px;font-weight:600}
+input::placeholder{color:var(--grau);font-weight:400;opacity:1}
+.gruppe>label.ort{display:block;padding:10px 16px 4px;font-size:15px;color:var(--grau)}
+input[aria-invalid=true]{outline:2px solid var(--rot)}
+.regler{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:10px 16px}
+.regler output{font-weight:600;font-variant-numeric:tabular-nums}
+.regler input[type=range]{grid-column:1/-1;width:100%;min-height:44px;margin:0;accent-color:var(--blau)}
+.regler .hinweis{grid-column:1/-1;margin:0}
+input[type=range]:focus-visible,select:focus-visible,button:focus-visible,.rollen:focus-visible{outline:3px solid var(--blau);outline-offset:1px}
+input[type=checkbox]{width:24px;height:24px;min-height:24px;accent-color:var(--blau)}
+#annahmen .hinweis{padding:0 0 4px}
+#annahmen .gruppe>.hinweis{padding:0 16px 12px;margin:0;border:0}
+button{font:inherit;color:var(--blau);background:var(--karte);border:0;border-radius:12px;min-height:44px;padding:10px 16px;cursor:pointer}
+#zurueck{width:100%;margin-top:12px}
+.haupt p{margin:0}
+.haupt .gross{margin:2px 0}
+.gross.kaufen{color:var(--kaufen)}
+.gross.mieten{color:var(--mieten)}
+.haupt .urteil{margin-top:10px;font-weight:600}
+.zahlen{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.zahlen div{display:flex;flex-direction:column}
+.zahlen span,.zahlen small{font-size:13px;color:var(--grau)}
+.zahlen strong{font-size:24px;font-variant-numeric:tabular-nums}
+.legende{font-size:14px;color:var(--grau)}
+.punkt{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.punkt+.punkt,.punkt.mieten{margin-left:12px}
+.punkt.kaufen{background:var(--kaufen)}
+.punkt.mieten{background:var(--mieten)}
+#bild svg{display:block;max-width:100%;touch-action:pan-y}
+#bild .achse{font-size:12px;fill:var(--grau)}
+#bild .markentext{font-size:13px;font-weight:600;fill:var(--text)}
+#bild .raster{stroke:var(--linie);stroke-width:1}
+#bild .null{stroke:var(--grau);stroke-width:1}
+#bild .marke{stroke:var(--grau);stroke-width:1;stroke-dasharray:3 3}
+#bild .faden{stroke:var(--grau);stroke-width:1}
+#bild .linie{fill:none;stroke-width:2.5;stroke-linejoin:round}
+#bild .linie.kaufen{stroke:var(--kaufen)}
+#bild .linie.mieten{stroke:var(--mieten)}
+#bild .ring{stroke:var(--karte);stroke-width:2}
+#bild .ring.kaufen{fill:var(--kaufen)}
+#bild .ring.mieten{fill:var(--mieten)}
+.ablesen{font-size:15px;font-variant-numeric:tabular-nums;min-height:2.8em}
+.karte details{margin-top:4px}
+.karte summary{padding:11px 0}
+.rollen{max-height:320px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--linie);font-weight:400}
+th:first-child{text-align:left}
+thead th{position:sticky;top:0;background:var(--karte);color:var(--grau)}
+.liste{list-style:none;margin:0;padding:0}
+.liste li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:6px 0}
+.liste li+li{border-top:1px solid var(--linie)}
+.liste strong{text-align:right;font-variant-numeric:tabular-nums}
+.liste button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:4px 0;text-align:left;border-radius:6px}
+.liste button span{display:flex;flex-direction:column}
+.liste button small{font-size:13px;color:var(--grau)}
+.liste button strong{color:var(--text);white-space:nowrap}
+.jahrwahl{display:flex;align-items:center;gap:12px}
+select{font:inherit;color:var(--text);background:var(--feld);border:0;border-radius:8px;min-height:44px;padding:4px 12px}
+#damals .jahrwahl{margin-bottom:8px}
+.methodik summary{padding:11px 16px}
+#leiste{display:none}
+@media (max-width:759px){html{scroll-padding-bottom:80px}#leiste{display:block;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));padding:14px 16px;border-radius:14px;text-align:center;font-weight:600;text-decoration:none;color:var(--text);background:var(--karte);border:1px solid var(--linie);box-shadow:0 4px 16px rgb(0 0 0/.2)}}
