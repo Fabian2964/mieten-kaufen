@@ -58,7 +58,7 @@
     <summary>Alle Annahmen ändern</summary>
     <div class="gruppe">
       <div class="regler"><label for="rendite">Rendite der Geldanlage</label><output for="rendite" id="rendite-wert"></output>
-        <input type="range" id="rendite" min="0" max="9" step="0.1"></div>
+        <input type="range" id="rendite" min="0" max="12" step="0.1"></div>
       <div class="regler"><label for="zins">Bauzins</label><output for="zins" id="zins-wert"></output>
         <input type="range" id="zins" min="0.5" max="8" step="0.01" aria-describedby="zinsinfo">
         <p class="hinweis" id="zinsinfo"></p></div>
@@ -84,6 +84,12 @@
     <p class="gross" id="antwort">–</p>
     <p id="betrag"></p>
     <p class="urteil" id="urteil"></p>
+  </section>
+  <section class="karte" id="renditen" hidden>
+    <h2>Was die Rendite ausmacht</h2>
+    <p id="renditetext"></p>
+    <ul class="vergleich" id="renditeliste"></ul>
+    <p class="hinweis" id="renditeinfo"></p>
   </section>
   <section class="karte zahlen" aria-label="Kosten im ersten Monat">
     <div><span>Kaufen, 1. Monat</span><strong id="kaufmonat">–</strong><small>Kreditrate und Instandhaltung</small></div>

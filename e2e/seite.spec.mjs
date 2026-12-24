@@ -115,6 +115,23 @@ test("Geldanlage und Rendite passen zusammen", async ({ page }) => {
   await expect(page.locator("input[name=anlage]:checked")).toHaveCount(0);
 });
 
+test("vergleicht vier Renditen und übernimmt eine davon", async ({ page }) => {
+  await page.goto("/?plz=60322");
+  const zeilen = page.locator("#renditeliste button");
+  await expect(zeilen).toHaveCount(4);
+  await expect(page.locator("#renditeliste [aria-pressed=true]")).toContainText("8 %");
+  await expect(page.locator("#renditetext")).toContainText("liegt Kaufen vorn, darüber Mieten");
+  for (const n of [0, 1, 2, 3]) {
+    await zeilen.nth(n).click();
+    await expect(zeilen.nth(n)).toBeFocused();
+    await expect(zeilen.nth(n)).toHaveAttribute("aria-pressed", "true");
+    // Die Zeile nennt dasselbe wie das große Ergebnis.
+    const [sieger, betrag] = [await antwort(page).textContent(), await page.locator("#betrag").textContent()];
+    await expect(zeilen.nth(n)).toContainText(`${sieger} +${betrag.match(/[\d.]+ €/)[0]}`);
+  }
+  await expect(page.locator("#rendite")).toHaveValue("10");
+});
+
 test("ohne Kaufpreise am Ort bittet die Seite um eine Eingabe", async ({ page }) => {
   await page.goto("/");
   const plz = await page.evaluate(async () => (await (await fetch("daten/orte.json")).json()).orte.find(o => o.w[1] === null).p);
