@@ -1,6 +1,6 @@
 import { standText, ueberfaellig, zuAlt } from "./aktuell.js";
 import { zeichne } from "./bild.js";
-import { jahresmittel, ohneLuecken, proJahr, rueckblick, schwelle, steuersatz, umkreis, verlauf, vorn, zahl } from "./rechnen.js";
+import { jahresmittel, ohneLuecken, proJahr, rueckblick, schwelle, steigerung, steuersatz, umkreis, verlauf, vorn, zahl } from "./rechnen.js";
 
 const $ = id => document.getElementById(id);
 const nf = (n, stellen = 0) => n.toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
@@ -39,6 +39,15 @@ function nebenkosten(land, makler = $("makler").checked) {
   return satz("grunderwerbsteuer") + w("notar") + (makler ? satz("makler") : 0);
 }
 
+const plusProJahr = o => steigerung(w("steigerung"), w("wirkungBevoelkerung"), daten.bevoelkerung, o.b);
+
+function prognoseText({ b }) {
+  const [unten, oben] = daten.bevoelkerung.klassen[b], spanne = (a, c) => `um ${a} bis ${c} %`;
+  if (unten === null) return `um mehr als ${-oben} % schrumpfen`;
+  if (oben === null) return `um mindestens ${unten} % wachsen`;
+  return unten >= 0 ? `${spanne(unten, oben)} wachsen` : oben <= 0 ? `${spanne(-oben, -unten)} schrumpfen` : "etwa gleich bleiben";
+}
+
 // Trägt örtliche Werte ein, wo der Leser nichts Eigenes eingegeben hat.
 function fuelleVor() {
   const art = wahl("art"), [, preisM2, mieteM2] = ort[art] ?? [null, null, null];
@@ -47,6 +56,7 @@ function fuelleVor() {
   setze("preis", preisM2 ? Math.round((preisM2 * flaeche) / 1000) * 1000 : NaN);
   setze("miete", mieteM2 ? Math.round((mieteM2 * flaeche) / 10) * 10 : NaN);
   setze("instand", (w("instandhaltung") * flaeche + (art === "w" ? w("verwaltungWohnung") : 0)) / 12);
+  for (const id of ["wert", "mietplus"]) if (!selbst.has(id)) $(id).value = plusProJahr(ort);
   const preis = zahl($("preis").value);
   setze("eigenkapital", Math.round((preis * (EIGENANTEIL + nebenkosten(ort.l) / 100)) / 1000) * 1000);
 }
@@ -76,6 +86,9 @@ function zeigeHinweise(a) {
   $("ekinfo").textContent = a.preis > 0 ? `Vom Eigenkapital gehen ${rund((a.preis * a.nebenkosten) / 100)} für Nebenkosten weg (${prozent(a.nebenkosten)}).` : "";
   $("nkinfo").textContent = `Nebenkosten ${prozent(a.nebenkosten)}: Grunderwerbsteuer, Notar und Grundbuch${$("makler").checked ? ", Makler" : ""}.`;
   $("anlageinfo").textContent = `Wir rechnen mit ${prozent(a.rendite)} Rendite im Jahr vor Steuern.`;
+  $("ortplus").textContent = selbst.has("wert") || selbst.has("mietplus") ? "Für Preise und Mieten gelten Ihre eigenen Werte unter „Alle Annahmen ändern“."
+    : ort.b === undefined ? `Preise und Mieten steigen in der Rechnung um ${prozent(a.wert)} im Jahr. Mit Ihrem Ort passen wir das an.`
+    : `Preise und Mieten steigen in der Rechnung um ${prozent(a.wert)} im Jahr. Die Bevölkerung im Kreis soll bis ${daten.bevoelkerung.bis} ${prognoseText(ort)}.`;
   const [monat, zins] = daten.zinsen.at(-1);
   $("zinsinfo").textContent = `Durchschnitt im ${standText(monat)}: ${prozent(zins, 2)} (Bundesbank).`;
   for (const id of REGLER) $(`${id}-wert`).textContent = id === "jahre" ? jahreText(a.jahre) : prozent(a[id], id === "zins" ? 2 : 1);
@@ -164,7 +177,8 @@ function zeigeNaehe(a) {
     : "Kaufpreis gemessen an der Miete, bis 30 km entfernt.";
   $("naheliste").replaceChildren(...treffer.map(t => {
     const [stufe, preisM2, mieteM2] = t.ort[art], preis = preisM2 * a.flaeche, nk = nebenkosten(t.ort.l);
-    const v = verlauf({ ...a, preis, miete: mieteM2 * a.flaeche, nebenkosten: nk, eigenkapital: preis * (EIGENANTEIL + nk / 100) });
+    const plus = plusProJahr(t.ort);
+    const v = verlauf({ ...a, wert: selbst.has("wert") ? a.wert : plus, mietplus: selbst.has("mietplus") ? a.mietplus : plus, preis, miete: mieteM2 * a.flaeche, nebenkosten: nk, eigenkapital: preis * (EIGENANTEIL + nk / 100) });
     const phase = vorn(v.reihe);
     const text = !phase ? "Mieten bleibt vorn" : phase.von <= 1 ? "Kaufen lohnt sich sofort" : `Kaufen vorn ab Jahr ${phase.von}`;
     const knopf = neu("button", { type: "button" },
@@ -263,7 +277,6 @@ function setzeStandard() {
   $("form").reset();
   $("rendite").value = (w("tagesgeld") + w("aktien")) / 2;
   $("zins").value = daten.zinsen.at(-1)[1];
-  $("wert").value = $("mietplus").value = w("steigerung");
 }
 
 function zeigeQuellen() {
@@ -306,8 +319,8 @@ $("zurueck").addEventListener("click", () => {
 });
 
 try {
-  const [orte, zinsen, haeuser, werte, quellen] = await Promise.all(["orte.json", "zinsen.json", "haeuserpreise.json", "werte.json", "quellen.json"].map(lade));
-  daten = { orte, zinsen, haeuser, werte, quellen, plz: new Map(orte.orte.map(o => [o.p, o])), namen: baueNamen(orte) };
+  const [orte, zinsen, haeuser, werte, quellen, bevoelkerung] = await Promise.all(["orte.json", "zinsen.json", "haeuserpreise.json", "werte.json", "quellen.json", "bevoelkerung.json"].map(lade));
+  daten = { orte, zinsen, haeuser, werte, quellen, bevoelkerung, plz: new Map(orte.orte.map(o => [o.p, o])), namen: baueNamen(orte) };
   zeigeQuellen();
   setzeStandard();
   // Verlinkbar aus Artikeln: ?plz=60322

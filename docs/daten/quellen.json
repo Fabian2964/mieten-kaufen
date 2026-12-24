@@ -5,9 +5,9 @@
   "url": "https://doi.org/10.7807/immo:redx:puf:v17",
   "rolle": "Hauptdaten",
   "lizenz": {
-   "name": "Public Use File, Quellenangabe und Meldung an das FDZ Ruhr; Nutzung hinter der Paywall klären",
+   "name": "Public Use File, kostenlos für alle mit Quellenangabe",
    "url": "https://www.rwi-essen.de/en/research-advice/further/research-data-center-ruhr-fdz/data-access",
-   "status": "prüfen"
+   "status": "frei"
   },
   "stand": "2025-11",
   "abgerufen": "2026-12-24",
@@ -44,6 +44,21 @@
   "abgerufen": "2026-12-24",
   "rhythmus": "vierteljährlich",
   "hoechstalterMonate": 9
+ },
+ {
+  "id": "bbsr",
+  "name": "Bundesinstitut für Bau-, Stadt- und Raumforschung (www.bbsr.bund.de), BBSR Bonn 2024: Bevölkerungsprognose 2045 je Kreis; Klassen von uns aus der Karte ausgelesen, Grenzen © GeoBasis-DE/BKG",
+  "url": "https://www.bbsr.bund.de/BBSR/DE/forschung/fachbeitraege/raumentwicklung/raumordnungsprognose/rop/01-start.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Datenlizenz Deutschland – Namensnennung 2.0",
+   "url": "https://www.bbsr.bund.de/BBSR/DE/service/nutzungshinweise/_node.html",
+   "status": "frei"
+  },
+  "stand": "2024-12",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "alle paar Jahre",
+  "hoechstalterMonate": 60
  },
  {
   "id": "zuordnung",
@@ -164,6 +179,36 @@
   "abgerufen": "2026-12-24",
   "rhythmus": "bei Strategieprüfung",
   "hoechstalterMonate": 60
+ },
+ {
+  "id": "postbank",
+  "name": "Postbank Wohnatlas 2026 mit HWWI: Preisprognose für Eigentumswohnungen bis 2035",
+  "url": "https://www.postbank.de/unternehmen/medien/meldungen/2026/mai/hier-gewinnen-eigentumswohnungen-im-bestand-an-wert.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Einzelne Werte mit Quellenangabe zitiert",
+   "url": "https://www.postbank.de/unternehmen/medien/meldungen/2026/mai/hier-gewinnen-eigentumswohnungen-im-bestand-an-wert.html",
+   "status": "frei"
+  },
+  "stand": "2026-05",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "jährlich",
+  "hoechstalterMonate": 24
+ },
+ {
+  "id": "bvr",
+  "name": "BVR und Institut der deutschen Wirtschaft: Wohnimmobilienpreise bis 2035",
+  "url": "https://www.vr.de/privatkunden/aktuelles/news/entwicklung-der-wohnimmobilienpreise-bis-2035.html",
+  "rolle": "Ergänzung",
+  "lizenz": {
+   "name": "Einzelne Werte mit Quellenangabe zitiert",
+   "url": "https://www.vr.de/privatkunden/aktuelles/news/entwicklung-der-wohnimmobilienpreise-bis-2035.html",
+   "status": "frei"
+  },
+  "stand": "2026-03",
+  "abgerufen": "2026-12-24",
+  "rhythmus": "unregelmäßig",
+  "hoechstalterMonate": 24
  },
  {
   "id": "steuer",

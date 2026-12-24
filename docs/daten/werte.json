@@ -73,9 +73,28 @@
   },
   "steigerung": {
    "wert": 2,
-   "einheit": "% im Jahr, Kaufpreise, Mieten und Instandhaltung",
+   "einheit": "% im Jahr, Kaufpreise, Mieten und Instandhaltung im Bundesschnitt",
    "quellen": [
     "ezb"
+   ]
+  },
+  "wirkungBevoelkerung": {
+   "wert": 1,
+   "einheit": "Prozentpunkte mehr Steigerung im Jahr je 1 % Bevölkerungswachstum im Jahr, siehe recherche/steigerungen.md",
+   "quellen": [
+    "bbsr",
+    "redx"
+   ]
+  },
+  "prognosenKaufpreis": {
+   "wert": {
+    "Postbank/HWWI": 0.41,
+    "BVR/IW": 1.1
+   },
+   "einheit": "% im Jahr über der Inflation bis 2035, nur zum Vergleich genannt",
+   "quellen": [
+    "postbank",
+    "bvr"
    ]
   },
   "mieteBestand": {

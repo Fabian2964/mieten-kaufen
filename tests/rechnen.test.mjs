@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { jahresmittel, ohneLuecken, rueckblick, schwelle, steuersatz, umkreis, verlauf, vorn, vorteil, zahl } from "../docs/rechnen.js";
+import { jahresmittel, ohneLuecken, rueckblick, schwelle, steigerung, steuersatz, umkreis, verlauf, vorn, vorteil, zahl } from "../docs/rechnen.js";
 
 const basis = { preis: 400000, nebenkosten: 5, eigenkapital: 100000, zins: 3.8, tilgung: 2, miete: 400000 / 30 / 12, instand: 4000, wert: 2, mietplus: 2, kostenplus: 2, rendite: 3, steuer: 0 };
 
@@ -89,4 +90,18 @@ test("liest deutsche Zahlen", () => {
   assert.equal(zahl("1.000"), 1000);
   assert.ok(Number.isNaN(zahl("abc")));
   assert.ok(Number.isNaN(zahl("")));
+});
+
+test("Steigerung folgt der Bevölkerungsprognose des Kreises", async () => {
+  const daten = async datei => JSON.parse(await readFile(new URL(`../docs/daten/${datei}`, import.meta.url), "utf8"));
+  const prognose = await daten("bevoelkerung.json"), { deutschland, orte, staedte } = await daten("orte.json");
+  assert.deepEqual(prognose.klassen.map((_, k) => steigerung(2, 1, prognose, k)), [0.8, 1.1, 1.4, 1.7, 2, 2.3, 2.5]);
+  assert.equal(steigerung(2, 1, prognose, deutschland.b), 2);
+  assert.equal(steigerung(2, 0, prognose, 0), 2);
+  // BBSR-Analysen KOMPAKT 13/2024, Seite 12: 120 der 400 Kreise wachsen um mindestens 3 %.
+  assert.equal(Object.values(prognose.kreise).filter(k => k > 4).length, 120);
+  assert.ok([...orte, ...staedte].every(o => o.b in prognose.klassen));
+  // Nach Einwohnern gewichtet bleibt es beim bundesweiten Wert.
+  const summe = staedte.reduce((n, s) => n + s.e * steigerung(2, 1, prognose, s.b), 0) / staedte.reduce((n, s) => n + s.e, 0);
+  assert.ok(Math.abs(summe - 2) < 0.05, summe);
 });

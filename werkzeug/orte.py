@@ -24,6 +24,7 @@ ZUORDNUNG = "https://raw.githubusercontent.com/Fabian2964/adress-check/main/docs
 DATEIEN = {"kw": "APPURC", "kh": "HOUPURC", "mr": "APRENT"}  # Wohnung kaufen, Haus kaufen, Wohnung mieten
 PLAUSIBEL = {"kw": (300, 25000), "kh": (200, 25000), "mr": (3, 45)}
 AB_JAHR = 2008
+UMBENANNT = {"06415000": "06435014"}  # Hanau ist seit 2026 kreisfrei, Preise und Prognose nutzen noch den alten Schlüssel
 MIN_INSERATE_PLZ = 100  # darunter schwanken Werte einzelner Postleitzahlen zu stark, dann gilt die Gemeinde
 
 
@@ -96,8 +97,17 @@ def waehle(reihen, stufen, kauf):
     return None
 
 
-def baue(jahre, reihen, deutschland, plz, gemeinden):
+def schluessel(ags):
+    return UMBENANNT.get(ags, ags)
+
+
+def baue(jahre, reihen, deutschland, plz, gemeinden, kreise):
     orte, staedte, genutzt = [], [], {}
+
+    def klasse(ags):
+        if ags[:5] not in kreise:
+            raise SystemExit(f"Kreis {ags[:5]} fehlt in bevoelkerung.json")
+        return {"l": ags[:2], "b": kreise[ags[:5]]}
 
     def eintrag(basis, stufen, land):
         for feld, kauf in (("w", "kw"), ("h", "kh")):
@@ -112,12 +122,12 @@ def baue(jahre, reihen, deutschland, plz, gemeinden):
         if not p["g"]:
             continue
         i = p["g"][0][0]
-        ags, name = gemeinden["codes"][i], gemeinden["gem"][i]["name"]
+        ags, name = schluessel(gemeinden["codes"][i]), gemeinden["gem"][i]["name"]
         orte.append(eintrag({"p": nummer, "o": name, "x": round(p["c"][0] / 100), "y": round(p["c"][1] / 100)},
-                            ["p" + nummer, "g" + ags, "k" + ags[:5]], ags[:2]) | {"l": ags[:2]})
-    for ags, g in zip(gemeinden["codes"], gemeinden["gem"]):
+                            ["p" + nummer, "g" + ags, "k" + ags[:5]], ags[:2]) | klasse(ags))
+    for ags, g in zip(map(schluessel, gemeinden["codes"]), gemeinden["gem"]):
         if g.get("pop", 0) >= 5000:
-            staedte.append(eintrag({"o": g["name"], "a": ags, "e": g["pop"]}, ["g" + ags, "k" + ags[:5]], ags[:2]) | {"l": ags[:2]})
+            staedte.append(eintrag({"o": g["name"], "a": ags, "e": g["pop"]}, ["g" + ags, "k" + ags[:5]], ags[:2]) | klasse(ags))
     de = {"o": "Deutschland", "l": "de", "w": ["d", deutschland["kw"][-1], deutschland["mr"][-1]], "h": ["d", deutschland["kh"][-1], deutschland["mr"][-1]]}
     return {"jahr": jahre[-1], "deutschland": de, "orte": orte, "staedte": staedte}, {**genutzt, "de": {"d": deutschland}}
 
@@ -157,7 +167,8 @@ def main():
     if str(jahre[-1]) != stand[:4]:
         raise SystemExit(f"Letztes Jahr {jahre[-1]} passt nicht zum Stand {stand}")
     plz, gemeinden = (json.loads(hole(ZUORDNUNG + n)) for n in ("plz.json", "gemeinden.json"))
-    orte, verlauf = baue(jahre, reihen, deutschland, plz, gemeinden)
+    kreise = json.loads((ZIEL / "bevoelkerung.json").read_text(encoding="utf-8"))["kreise"]
+    orte, verlauf = baue(jahre, reihen, deutschland, plz, gemeinden, kreise)
 
     datei = ZIEL / "orte.json"
     if datei.exists():

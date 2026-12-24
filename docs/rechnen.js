@@ -51,6 +51,17 @@ export function vorn(reihe) {
   return { von: reihe[von].jahr, bis: ende === reihe.length - 1 ? null : reihe[ende].jahr };
 }
 
+// Jährliche Steigerung von Preisen und Mieten an einem Ort: bundesweiter Wert plus Bevölkerungswachstum im Kreis.
+// prognose: { von, bis, klassen: [[unten, oben], …] } in % über den ganzen Zeitraum. Offene Klassen rechnen wir 3 Punkte über den Rand hinaus.
+export function steigerung(basis, wirkung, prognose, klasse) {
+  const grenzen = prognose.klassen[klasse];
+  if (!grenzen) return basis;
+  const [unten, oben] = grenzen;
+  const gesamt = unten === null ? oben - 3 : oben === null ? unten + 3 : (unten + oben) / 2;
+  const proJahr = (Math.pow(1 + gesamt / 100, 1 / (prognose.bis - prognose.von)) - 1) * 100;
+  return Math.round((basis + wirkung * proJahr) * 10) / 10;
+}
+
 export const vorteil = (a, jahre) => verlauf(a, jahre).reihe[jahre].vorteil;
 
 // Wert einer Annahme, bei dem Mieten und Kaufen nach n Jahren gleichauf liegen. null, wenn es

@@ -20,11 +20,12 @@ Quellen mit Lizenz, Stand und zulässigem Alter stehen in `docs/daten/quellen.js
 | RWI-GEO-REDX V17 (Zenodo) | Excel, Kaufpreise und Mieten je m² aus Inseraten, 2008 bis November 2025 | `werkzeug/orte.py`, täglich Prüfung auf neue Fassung |
 | Deutsche Bundesbank | CSV-Schnittstelle, Effektivzins je Monat seit 2008 | `werkzeug/laden.mjs`, täglich |
 | Destatis Häuserpreisindex | HTML-Tabelle, je Quartal | `werkzeug/laden.mjs`, täglich |
+| BBSR-Bevölkerungsprognose 2045 | PDF-Karte, sieben Klassen je Kreis | von Hand mit `werkzeug/bevoelkerung.py` |
 | Adress-Check (eigenes Projekt) | JSON, Postleitzahl zu Gemeinde und Lage | mit `werkzeug/orte.py` |
 | Steuern, Makler, Notar, Instandhaltung, Rendite | von Hand gepflegt | siehe `docs/werte-aktualisieren.md` |
 
 Bekannte Lücken:
-- Von 8.173 Postleitzahlen haben 1.108 einen eigenen Wert für Wohnungen, 1.409 den ihrer Gemeinde, 5.388 den des Kreises. In 268 gibt es zu wenige Verkaufsinserate, dort trägt der Leser den Preis ein.
+- Von 8.173 Postleitzahlen haben 1.108 einen eigenen Wert für Wohnungen, 1.411 den ihrer Gemeinde, 5.388 den des Kreises. In 266 gibt es zu wenige Verkaufsinserate, dort trägt der Leser den Preis ein.
 - Es sind verlangte Preise, keine vereinbarten.
 - Für Häuser gibt es keine eigenen Mieten, gerechnet wird mit Wohnungsmieten.
 - Der Anfangsbestand der Zinsen wurde aus der [Tabelle der Bundesbank](https://www.bundesbank.de/de/statistiken/geld-und-kapitalmaerkte/zinssaetze-und-renditen/wohnungsbaukredite-an-private-haushalte-hypothekarkredite-auf-wohngrundstuecke-615036) übernommen und für die letzten 24 Monate mit dem Projekt bauzinsrechner abgeglichen. Der erste Lauf des Ablaufs „Daten aktualisieren“ ersetzt ihn durch die Schnittstelle.
@@ -43,8 +44,8 @@ Bekannte Lücken:
 
 ## Annahmen, die das Ergebnis stark prägen
 
-Mit der Finanzredaktion abstimmen:
-- Kaufpreise, Mieten und Instandhaltung steigen je 2 % im Jahr (Inflationsziel der EZB).
+Begründung in `recherche/steigerungen.md`:
+- Kaufpreise und Mieten steigen bundesweit um 2 % im Jahr (Inflationsziel der EZB), je nach Bevölkerungsprognose des Kreises um 0,8 bis 2,5 %. Die Instandhaltung steigt um 2 %.
 - Der Mieter legt konsequent an, voreingestellt zu 4 % vor Steuern. Mit 6 % (Aktien-ETF) kippt das Ergebnis vielerorts zum Mieten.
 - Eigenkapital: Nebenkosten und 20 % des Kaufpreises. Anfängliche Tilgung 2 %.
 
@@ -52,11 +53,13 @@ Mit der Finanzredaktion abstimmen:
 
 Nicht berücksichtigt sind Kirchensteuer, Sparerpauschbetrag, Förderung, Sondertilgung, Sonderumlagen, größere Sanierungen, Verkaufskosten und ein anderer Zins nach der Zinsbindung. Beträge sind nicht um die Inflation bereinigt. Der Rückblick nimmt für die Geldanlage die gewählte Rendite, nicht die tatsächliche der Börse. Keine Kaufempfehlung.
 
-## Vor einer Veröffentlichung
+## Veröffentlichung
 
-- Nutzung der RWI-Daten hinter der Paywall mit dem FDZ Ruhr klären und die Veröffentlichung dort melden.
-- Annahmen mit der Finanzredaktion abstimmen.
-- Fabians Freigabe in `projekt.json` eintragen, etwa `{ "von": "Fabian", "am": "2027-01-15" }`. Diesen Eintrag gibt es nur nach seinem ausdrücklichen Ja. Vorher bleibt die Seite offline.
+Fabian hat die freie Seite am 24. Dezember 2026 freigegeben (`projekt.json`). Jede Änderung auf `main`, die alle Prüfungen besteht, geht danach automatisch online.
+
+Noch offen:
+- Das FDZ Ruhr (RWI) bittet darum, über Veröffentlichungen mit seinen Daten informiert zu werden.
+- Vor einer Nutzung hinter der Paywall oder in einem bezahlten Angebot die Bedingungen von RWI und BBSR schriftlich klären. Das Public Use File ist kostenlos für alle, eine ausdrückliche Lizenz für bezahlte Angebote nennt die Seite nicht.
 
 ## Später
 

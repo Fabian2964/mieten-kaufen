@@ -89,6 +89,22 @@ test("Regler gehen mit der Tastatur", async ({ page }) => {
   await expect(regler).toHaveAttribute("aria-valuetext", "16 Jahre");
 });
 
+test("Steigerung richtet sich nach dem Ort, eigene Werte bleiben", async ({ page }) => {
+  await page.goto("/?plz=80331");
+  await expect(page.locator("#ortplus")).toContainText("um 2,5 % im Jahr");
+  await expect(page.locator("#ortplus")).toContainText("mindestens 9 % wachsen");
+  await page.getByLabel("Postleitzahl oder Ort").fill("08280"); // Aue, Erzgebirgskreis
+  await expect(page.locator("#ortplus")).toContainText("um 0,8 % im Jahr");
+  await expect(page.locator("#wert")).toHaveValue("0.8");
+  await expect(page.locator("#mietplus")).toHaveValue("0.8");
+  await page.getByText("Alle Annahmen ändern").click();
+  await page.getByLabel("Kaufpreise steigen im Jahr um").fill("3");
+  await page.getByLabel("Postleitzahl oder Ort").fill("80331");
+  await expect(page.locator("#frage")).toContainText("München");
+  await expect(page.locator("#wert")).toHaveValue("3");
+  await expect(page.locator("#mietplus")).toHaveValue("2.5");
+});
+
 test("Geldanlage und Rendite passen zusammen", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#anlageinfo")).toContainText("4,0 %");
@@ -115,6 +131,8 @@ test("Ergebnis stimmt mit einer getrennten Rechnung überein", async ({ page }) 
   for (const [feld, wert] of [["Kaufpreis €", "500.000"], ["Kaltmiete im Monat €", "1.300"], ["Eigenkapital €", "150.000"]]) await page.getByLabel(feld, { exact: true }).fill(wert);
   await page.getByText("Alle Annahmen ändern").click();
   await page.getByLabel("Bauzins").fill("4");
+  await page.getByLabel("Kaufpreise steigen im Jahr um").fill("2");
+  await page.getByLabel("Mieten steigen im Jahr um").fill("2");
   await page.getByLabel("Instandhaltung und Verwaltung im Monat").fill("160");
   await expect(page.locator("#kaufmonat")).toHaveText("2.185 €");
   await expect(page.locator("#betrag")).toHaveText("bringt 24.000 € mehr Vermögen.");

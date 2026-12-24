@@ -4,5 +4,5 @@
   "kernfrage": "Lohnt es sich an meinem Ort, zu kaufen, und wie lange muss ich dafür bleiben?",
   "eingabe": "Postleitzahl oder Ort, alles Weitere ist vorausgefüllt",
   "zusatznutzen": "Vermögensvergleich mit örtlichen Preisen und Mieten je Postleitzahl, Schwellen für jede Annahme, Rückblick mit echten Preisen und günstigere Orte in der Nähe",
-  "freigabe": null
+  "freigabe": { "von": "Fabian", "am": "2026-12-24" }
 }

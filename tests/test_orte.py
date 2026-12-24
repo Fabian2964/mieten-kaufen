@@ -32,7 +32,7 @@ class Orte(unittest.TestCase):
         tabelle(self.ordner, "APPURC", kauf)
         tabelle(self.ordner, "HOUPURC", {})
         tabelle(self.ordner, "APRENT", miete, 10)
-        ergebnis, verlauf = orte.baue(*orte.lies_alle(self.ordner), PLZ, GEMEINDEN)
+        ergebnis, verlauf = orte.baue(*orte.lies_alle(self.ordner), PLZ, GEMEINDEN, {"01001": 5, "01002": 3})
         return {o["p"]: o for o in ergebnis["orte"]}, ergebnis, verlauf
 
     def test_kaufpreis_und_miete_stammen_vom_selben_gebiet(self):
@@ -42,6 +42,7 @@ class Orte(unittest.TestCase):
         self.assertEqual(o["10001"]["w"], ["p10001", 3100, 9.5])
         self.assertEqual(o["10002"]["w"], ["g01001000", 2100, 8.5])  # zu wenige Inserate in der Postleitzahl
         self.assertEqual(o["10003"]["w"], ["k01002", None, 6.5])  # Kreis ohne Kaufpreise
+        self.assertEqual([o["10001"]["b"], o["10003"]["b"]], [5, 3])  # Klasse der Bevölkerungsprognose im Kreis
         self.assertEqual([s["o"] for s in ergebnis["staedte"]], ["Astadt"])
         self.assertEqual(verlauf["01"]["p10001"]["kw"], [3000, 3100])
         self.assertEqual(verlauf["de"]["d"]["mr"], [10, 10])

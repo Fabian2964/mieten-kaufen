@@ -9,4 +9,5 @@ Automatisch laufen Bauzins, Häuserpreisindex und Ortspreise (`.github/workflows
 Besonders beachten:
 - **Grunderwerbsteuer:** Im Landtag von Nordrhein-Westfalen liegt ein Gesetzentwurf der FDP (Drucksache 18/21628) für 5 statt 6,5 Prozent ab 2027. Er war am 8. Dezember 2026 nicht beschlossen, die Seite rechnet mit 6,5 Prozent.
 - **Instandhaltung und Verwaltung:** Die Sätze ändern sich alle drei Jahre, das nächste Mal zum 1. Januar 2029.
+- **Neue Bevölkerungsprognose des BBSR:** Adresse der Karte und die Kontrollzahlen in `werkzeug/bevoelkerung.py` anpassen, ausführen, danach `werkzeug/orte.py`.
 - **Neue Fassung von RWI-GEO-REDX:** `werkzeug/orte.py` baut sie selbst ein. Den Namen der Fassung in `quellen.json` danach von Hand anpassen.
